@@ -17,9 +17,7 @@ TEMPLATES_DIR = ROOT_DIR / "templates"
 ASSETS_DIR = ROOT_DIR / "assets"
 
 TEMPLATES: tuple[tuple[str, str], ...] = (
-    ("header.svg.j2", "header.svg"),
-    ("projects.svg.j2", "projects.svg"),
-    ("footer.svg.j2", "footer.svg"),
+    ("hero.svg.j2", "hero.svg"),
 )
 
 
@@ -62,18 +60,18 @@ def _points_to_path(points: list[tuple[float, float]]) -> str:
 
 
 def build_isometric_wave(
-    cols: int = 14,
-    rows: int = 10,
-    origin_x: float = 676.0,
-    origin_y: float = 118.0,
-    scale_x: float = 14.4,
-    scale_y: float = 8.2,
-    scale_z: float = 17.0,
+    cols: int = 13,
+    rows: int = 9,
+    origin_x: float = 682.0,
+    origin_y: float = 95.0,
+    scale_x: float = 14.5,
+    scale_y: float = 8.4,
+    scale_z: float = 16.0,
     iso_angle_deg: float = 30.0,
     phase_steps: int = 4,
     phase_offset: float = 0.0,
 ) -> dict[str, Any]:
-    """Generate parametric 3D isometric wireframe wave geometry for header.svg.j2."""
+    """Generate parametric 3D isometric wireframe wave geometry for hero.svg.j2."""
     angle = math.radians(iso_angle_deg)
     cos_a = math.cos(angle)
     sin_a = math.sin(angle)
