@@ -1,0 +1,51 @@
+{
+  "handle": "joekioko-ml",
+  "name": "Joseph Kioko",
+  "prompt": "joekioko@ubuntu",
+  "tagline": "Data Science @ Open University of Kenya • IMLC 2026 Ambassador • Systems & Full-Stack",
+  "meta": "Location: Nairobi, Kenya  |  OS: Ubuntu Linux  |  Focus: C · R · Python · Next.js · Quantum ML",
+  "portfolio_url": "https://joekioko-ml.github.io/portfolio/",
+  "palette": {
+    "bg_dark": "#1a1b26",
+    "bg_panel": "#24283b",
+    "border": "#414868",
+    "fg": "#c0caf5",
+    "fg_muted": "#565f89",
+    "cyan": "#7dcfff",
+    "blue": "#7aa2f7",
+    "purple": "#bb9af7",
+    "green": "#9ece6a",
+    "orange": "#ff9e64",
+    "red": "#f7768e"
+  },
+  "projects": [
+    {
+      "name": "Nexus RiseGen Initiative",
+      "category": "Full-Stack Web Platform",
+      "stack": "Next.js · TypeScript · Supabase · Cloudinary",
+      "description": "Mentorship & programme management platform.",
+      "url": "https://github.com/joekioko-ml"
+    },
+    {
+      "name": "QuantumFile-Analytics",
+      "category": "Quantum & Data Analytics",
+      "stack": "Python · Qiskit · Analytics",
+      "description": "Quantum-assisted file & data analytics workflows.",
+      "url": "https://github.com/joekioko-ml/QuantumFile-Analytics"
+    },
+    {
+      "name": "LogPulse",
+      "category": "Systems & Stats CLI",
+      "stack": "C · R · Make",
+      "description": "High-speed server log parser with R statistical summaries.",
+      "url": "https://github.com/joekioko-ml/logpulse"
+    },
+    {
+      "name": "Celestial Bodies Database",
+      "category": "Relational Database",
+      "stack": "PostgreSQL · SQL",
+      "description": "Normalized astronomical relational schema and query suite.",
+      "url": "https://github.com/joekioko-ml"
+    }
+  ]
+}
