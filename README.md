@@ -23,7 +23,7 @@ Welcome to my GitHub profile. I'm building **Data Science, AI/ML, and smart syst
 ```diff
 + Name       :: Joseph Kioko (joekioko-ml)
 ! Focus      :: Data Science • AI/ML • Smart Systems • Aspiring MLOps
-# Role       :: Class Rep & IMLC 2026 Local Ambassador (Kenya)
+# Role       :: Student Leader (OUK) & IMLC 2026 Local Ambassador (Kenya)
 + Location   :: Nairobi, Kenya
 # Languages  :: C • R • Bash • Python • TypeScript • SQL
 # Web Stack  :: React • Next.js • Supabase • PostgreSQL
