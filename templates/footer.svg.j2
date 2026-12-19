@@ -13,13 +13,26 @@
       .mono {
         font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       }
+      @keyframes fadeUp {
+        0% {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
       @keyframes barPulse {
-        0%, 100% { opacity: 0.65; }
+        0%, 100% { opacity: 0.55; }
         50% { opacity: 1; }
       }
       @keyframes dotBlink {
         0%, 100% { opacity: 0.55; }
         50% { opacity: 1; }
+      }
+      .fade-up {
+        animation: fadeUp 0.65s ease-out both;
       }
       .bar-seg {
         animation: barPulse 4.6s ease-in-out infinite;
@@ -47,39 +60,43 @@
     <line x1="0" y1="35" x2="840" y2="35" stroke="{{ palette.border }}" stroke-width="1" />
 
     <!-- Status env row -->
-    <text class="mono" x="22" y="59" font-size="11">
-      <tspan fill="{{ palette.fg_muted }}">GITHUB=</tspan><tspan fill="{{ palette.cyan }}">{{ handle }}</tspan>
-    </text>
-    <text class="mono" x="210" y="59" font-size="11">
-      <tspan fill="{{ palette.fg_muted }}">PORTFOLIO=</tspan><tspan fill="{{ palette.blue }}">{{ portfolio_url | replace('https://', '') | replace('http://', '') }}</tspan>
-    </text>
-    <text class="mono" x="818" y="59" text-anchor="end" font-size="11">
-      <tspan fill="{{ palette.fg_muted }}">last_build: </tspan><tspan fill="{{ palette.green }}">{{ last_build }}</tspan>
-    </text>
+    <g class="fade-up" style="animation-delay: 0.12s;">
+      <text class="mono" x="22" y="59" font-size="11">
+        <tspan fill="{{ palette.fg_muted }}">GITHUB=</tspan><tspan fill="{{ palette.cyan }}">{{ handle }}</tspan>
+      </text>
+      <text class="mono" x="210" y="59" font-size="11">
+        <tspan fill="{{ palette.fg_muted }}">PORTFOLIO=</tspan><tspan fill="{{ palette.blue }}">{{ portfolio_url | replace('https://', '') | replace('http://', '') }}</tspan>
+      </text>
+      <text class="mono" x="818" y="59" text-anchor="end" font-size="11">
+        <tspan fill="{{ palette.fg_muted }}">last_build: </tspan><tspan fill="{{ palette.green }}">{{ last_build }}</tspan>
+      </text>
+    </g>
 
     <!-- Minimalist segmented tech-focus bar -->
     <g transform="translate(22, 74)">
-      <rect class="bar-seg" x="0"   y="0" width="142" height="4" rx="2" fill="{{ palette.blue }}"   style="animation-delay: 0.00s;" />
-      <rect class="bar-seg" x="148" y="0" width="136" height="4" rx="2" fill="{{ palette.purple }}" style="animation-delay: 0.55s;" />
-      <rect class="bar-seg" x="290" y="0" width="166" height="4" rx="2" fill="{{ palette.cyan }}"   style="animation-delay: 1.10s;" />
-      <rect class="bar-seg" x="462" y="0" width="194" height="4" rx="2" fill="{{ palette.green }}"  style="animation-delay: 1.65s;" />
-      <rect class="bar-seg" x="662" y="0" width="134" height="4" rx="2" fill="{{ palette.orange }}" style="animation-delay: 2.20s;" />
+      <g class="fade-up" style="animation-delay: 0.24s;">
+        <rect class="bar-seg" x="0"   y="0" width="142" height="4" rx="2" fill="{{ palette.blue }}"   style="animation-delay: 0.00s;" />
+        <rect class="bar-seg" x="148" y="0" width="136" height="4" rx="2" fill="{{ palette.purple }}" style="animation-delay: 0.55s;" />
+        <rect class="bar-seg" x="290" y="0" width="166" height="4" rx="2" fill="{{ palette.cyan }}"   style="animation-delay: 1.10s;" />
+        <rect class="bar-seg" x="462" y="0" width="194" height="4" rx="2" fill="{{ palette.green }}"  style="animation-delay: 1.65s;" />
+        <rect class="bar-seg" x="662" y="0" width="134" height="4" rx="2" fill="{{ palette.orange }}" style="animation-delay: 2.20s;" />
 
-      <!-- Labels -->
-      <circle cx="5"   cy="18" r="3" fill="{{ palette.blue }}" />
-      <text class="mono" x="14"  y="21.5" font-size="10.2" fill="{{ palette.fg }}">C</text>
+        <!-- Labels -->
+        <circle cx="5"   cy="18" r="3" fill="{{ palette.blue }}" />
+        <text class="mono" x="14"  y="21.5" font-size="10.2" fill="{{ palette.fg }}">C</text>
 
-      <circle cx="153" cy="18" r="3" fill="{{ palette.purple }}" />
-      <text class="mono" x="162" y="21.5" font-size="10.2" fill="{{ palette.fg }}">R</text>
+        <circle cx="153" cy="18" r="3" fill="{{ palette.purple }}" />
+        <text class="mono" x="162" y="21.5" font-size="10.2" fill="{{ palette.fg }}">R</text>
 
-      <circle cx="295" cy="18" r="3" fill="{{ palette.cyan }}" />
-      <text class="mono" x="304" y="21.5" font-size="10.2" fill="{{ palette.fg }}">Python</text>
+        <circle cx="295" cy="18" r="3" fill="{{ palette.cyan }}" />
+        <text class="mono" x="304" y="21.5" font-size="10.2" fill="{{ palette.fg }}">Python</text>
 
-      <circle cx="467" cy="18" r="3" fill="{{ palette.green }}" />
-      <text class="mono" x="476" y="21.5" font-size="10.2" fill="{{ palette.fg }}">TypeScript / Next.js</text>
+        <circle cx="467" cy="18" r="3" fill="{{ palette.green }}" />
+        <text class="mono" x="476" y="21.5" font-size="10.2" fill="{{ palette.fg }}">TypeScript / Next.js</text>
 
-      <circle cx="667" cy="18" r="3" fill="{{ palette.orange }}" />
-      <text class="mono" x="676" y="21.5" font-size="10.2" fill="{{ palette.fg }}">SQL</text>
+        <circle cx="667" cy="18" r="3" fill="{{ palette.orange }}" />
+        <text class="mono" x="676" y="21.5" font-size="10.2" fill="{{ palette.fg }}">SQL</text>
+      </g>
     </g>
   </g>
 

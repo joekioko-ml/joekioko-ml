@@ -7,9 +7,22 @@
       .mono {
         font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       }
+      @keyframes fadeUp {
+        0% {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
       @keyframes accentGlow {
-        0%, 100% { opacity: 0.45; }
+        0%, 100% { opacity: 0.55; }
         50% { opacity: 1; }
+      }
+      .fade-up {
+        animation: fadeUp 0.65s ease-out both;
       }
       .card-accent {
         animation: accentGlow 4.4s ease-in-out infinite;
@@ -30,128 +43,138 @@
     <text class="mono" x="420" y="21" text-anchor="middle" font-size="11.2" fill="#565f89">joekioko@ubuntu: ~/projects</text>
 
     <!-- Command prompt header -->
-    <text class="mono" x="22" y="60" font-size="12.2">
-      <tspan fill="#9ece6a">joekioko@ubuntu</tspan><tspan fill="#565f89">:</tspan><tspan fill="#7aa2f7">~/projects</tspan><tspan fill="#bb9af7">$ </tspan><tspan fill="#c0caf5">ls -la --featured</tspan>
-    </text>
-    <text class="mono" x="818" y="60" text-anchor="end" font-size="10.5" fill="#565f89">total 4</text>
+    <g class="fade-up" style="animation-delay: 0.05s;">
+      <text class="mono" x="22" y="60" font-size="12.2">
+        <tspan fill="#9ece6a">joekioko@ubuntu</tspan><tspan fill="#565f89">:</tspan><tspan fill="#7aa2f7">~/projects</tspan><tspan fill="#bb9af7">$ </tspan><tspan fill="#c0caf5">ls -la --featured</tspan>
+      </text>
+      <text class="mono" x="818" y="60" text-anchor="end" font-size="10.5" fill="#565f89">total 4</text>
+    </g>
 
     <!-- 2x2 featured projects grid -->
 
 
     <g transform="translate(22, 76)">
-      <clipPath id="card-clip-0">
-        <rect x="0" y="0" width="390" height="124" rx="8" />
-      </clipPath>
+      <g class="fade-up" style="animation-delay: 0.10s;">
+        <clipPath id="card-clip-0">
+          <rect x="0" y="0" width="390" height="124" rx="8" />
+        </clipPath>
 
-      <!-- Card surface -->
-      <rect x="0" y="0" width="390" height="124" rx="8" fill="#24283b" stroke="#414868" stroke-width="1" />
+        <!-- Card surface -->
+        <rect x="0" y="0" width="390" height="124" rx="8" fill="#24283b" stroke="#414868" stroke-width="1" />
 
-      <!-- Animated top & left accent bars -->
-      <g clip-path="url(#card-clip-0)">
-        <rect class="card-accent" x="0" y="0" width="390" height="2.2" fill="#7aa2f7" style="animation-delay: 0.00s;" />
-        <rect class="card-accent" x="0" y="0" width="3" height="124" fill="#7aa2f7" style="animation-delay: 0.00s;" />
+        <!-- Animated top & left accent bars -->
+        <g clip-path="url(#card-clip-0)">
+          <rect class="card-accent" x="0" y="0" width="390" height="2.2" fill="#7aa2f7" style="animation-delay: 0.00s;" />
+          <rect class="card-accent" x="0" y="0" width="3" height="124" fill="#7aa2f7" style="animation-delay: 0.00s;" />
+        </g>
+
+        <!-- Category badge & index -->
+        <rect x="16" y="15" width="156.0" height="20" rx="4" fill="#7aa2f7" fill-opacity="0.13" stroke="#7aa2f7" stroke-opacity="0.45" stroke-width="0.8" />
+        <text class="mono" x="25" y="28.5" font-size="9.5" font-weight="600" fill="#7aa2f7">Full-Stack Web Platform</text>
+        <text class="mono" x="374" y="28.5" text-anchor="end" font-size="10" fill="#565f89">01</text>
+
+        <!-- Project title -->
+        <text class="mono" x="16" y="59" font-size="15.5" font-weight="700" fill="#c0caf5">Nexus RiseGen Initiative</text>
+
+        <!-- Tech stack -->
+        <text class="mono" x="16" y="81" font-size="10.8" fill="#7dcfff">Next.js · TypeScript · Supabase · Cloudinary</text>
+
+        <!-- Single-line description -->
+        <text class="mono" x="16" y="104" font-size="9.7" fill="#565f89">Mentorship &amp; programme management platform.</text>
       </g>
-
-      <!-- Category badge & index -->
-      <rect x="16" y="15" width="156.0" height="20" rx="4" fill="#7aa2f7" fill-opacity="0.13" stroke="#7aa2f7" stroke-opacity="0.45" stroke-width="0.8" />
-      <text class="mono" x="25" y="28.5" font-size="9.5" font-weight="600" fill="#7aa2f7">Full-Stack Web Platform</text>
-      <text class="mono" x="374" y="28.5" text-anchor="end" font-size="10" fill="#565f89">01</text>
-
-      <!-- Project title -->
-      <text class="mono" x="16" y="59" font-size="15.5" font-weight="700" fill="#c0caf5">Nexus RiseGen Initiative</text>
-
-      <!-- Tech stack -->
-      <text class="mono" x="16" y="81" font-size="10.8" fill="#7dcfff">Next.js · TypeScript · Supabase · Cloudinary</text>
-
-      <!-- Single-line description -->
-      <text class="mono" x="16" y="104" font-size="9.7" fill="#565f89">Mentorship &amp; programme management platform.</text>
     </g>
 
     <g transform="translate(428, 76)">
-      <clipPath id="card-clip-1">
-        <rect x="0" y="0" width="390" height="124" rx="8" />
-      </clipPath>
+      <g class="fade-up" style="animation-delay: 0.22s;">
+        <clipPath id="card-clip-1">
+          <rect x="0" y="0" width="390" height="124" rx="8" />
+        </clipPath>
 
-      <!-- Card surface -->
-      <rect x="0" y="0" width="390" height="124" rx="8" fill="#24283b" stroke="#414868" stroke-width="1" />
+        <!-- Card surface -->
+        <rect x="0" y="0" width="390" height="124" rx="8" fill="#24283b" stroke="#414868" stroke-width="1" />
 
-      <!-- Animated top & left accent bars -->
-      <g clip-path="url(#card-clip-1)">
-        <rect class="card-accent" x="0" y="0" width="390" height="2.2" fill="#bb9af7" style="animation-delay: 0.95s;" />
-        <rect class="card-accent" x="0" y="0" width="3" height="124" fill="#bb9af7" style="animation-delay: 0.95s;" />
+        <!-- Animated top & left accent bars -->
+        <g clip-path="url(#card-clip-1)">
+          <rect class="card-accent" x="0" y="0" width="390" height="2.2" fill="#bb9af7" style="animation-delay: 0.95s;" />
+          <rect class="card-accent" x="0" y="0" width="3" height="124" fill="#bb9af7" style="animation-delay: 0.95s;" />
+        </g>
+
+        <!-- Category badge & index -->
+        <rect x="16" y="15" width="162.0" height="20" rx="4" fill="#bb9af7" fill-opacity="0.13" stroke="#bb9af7" stroke-opacity="0.45" stroke-width="0.8" />
+        <text class="mono" x="25" y="28.5" font-size="9.5" font-weight="600" fill="#bb9af7">Quantum &amp; Data Analytics</text>
+        <text class="mono" x="374" y="28.5" text-anchor="end" font-size="10" fill="#565f89">02</text>
+
+        <!-- Project title -->
+        <text class="mono" x="16" y="59" font-size="15.5" font-weight="700" fill="#c0caf5">QuantumFile-Analytics</text>
+
+        <!-- Tech stack -->
+        <text class="mono" x="16" y="81" font-size="10.8" fill="#7dcfff">Python · Qiskit · Analytics</text>
+
+        <!-- Single-line description -->
+        <text class="mono" x="16" y="104" font-size="9.7" fill="#565f89">Quantum-assisted file &amp; data analytics workflows.</text>
       </g>
-
-      <!-- Category badge & index -->
-      <rect x="16" y="15" width="162.0" height="20" rx="4" fill="#bb9af7" fill-opacity="0.13" stroke="#bb9af7" stroke-opacity="0.45" stroke-width="0.8" />
-      <text class="mono" x="25" y="28.5" font-size="9.5" font-weight="600" fill="#bb9af7">Quantum &amp; Data Analytics</text>
-      <text class="mono" x="374" y="28.5" text-anchor="end" font-size="10" fill="#565f89">02</text>
-
-      <!-- Project title -->
-      <text class="mono" x="16" y="59" font-size="15.5" font-weight="700" fill="#c0caf5">QuantumFile-Analytics</text>
-
-      <!-- Tech stack -->
-      <text class="mono" x="16" y="81" font-size="10.8" fill="#7dcfff">Python · Qiskit · Analytics</text>
-
-      <!-- Single-line description -->
-      <text class="mono" x="16" y="104" font-size="9.7" fill="#565f89">Quantum-assisted file &amp; data analytics workflows.</text>
     </g>
 
     <g transform="translate(22, 216)">
-      <clipPath id="card-clip-2">
-        <rect x="0" y="0" width="390" height="124" rx="8" />
-      </clipPath>
+      <g class="fade-up" style="animation-delay: 0.34s;">
+        <clipPath id="card-clip-2">
+          <rect x="0" y="0" width="390" height="124" rx="8" />
+        </clipPath>
 
-      <!-- Card surface -->
-      <rect x="0" y="0" width="390" height="124" rx="8" fill="#24283b" stroke="#414868" stroke-width="1" />
+        <!-- Card surface -->
+        <rect x="0" y="0" width="390" height="124" rx="8" fill="#24283b" stroke="#414868" stroke-width="1" />
 
-      <!-- Animated top & left accent bars -->
-      <g clip-path="url(#card-clip-2)">
-        <rect class="card-accent" x="0" y="0" width="390" height="2.2" fill="#7dcfff" style="animation-delay: 1.90s;" />
-        <rect class="card-accent" x="0" y="0" width="3" height="124" fill="#7dcfff" style="animation-delay: 1.90s;" />
+        <!-- Animated top & left accent bars -->
+        <g clip-path="url(#card-clip-2)">
+          <rect class="card-accent" x="0" y="0" width="390" height="2.2" fill="#7dcfff" style="animation-delay: 1.90s;" />
+          <rect class="card-accent" x="0" y="0" width="3" height="124" fill="#7dcfff" style="animation-delay: 1.90s;" />
+        </g>
+
+        <!-- Category badge & index -->
+        <rect x="16" y="15" width="132.0" height="20" rx="4" fill="#7dcfff" fill-opacity="0.13" stroke="#7dcfff" stroke-opacity="0.45" stroke-width="0.8" />
+        <text class="mono" x="25" y="28.5" font-size="9.5" font-weight="600" fill="#7dcfff">Systems &amp; Stats CLI</text>
+        <text class="mono" x="374" y="28.5" text-anchor="end" font-size="10" fill="#565f89">03</text>
+
+        <!-- Project title -->
+        <text class="mono" x="16" y="59" font-size="15.5" font-weight="700" fill="#c0caf5">LogPulse</text>
+
+        <!-- Tech stack -->
+        <text class="mono" x="16" y="81" font-size="10.8" fill="#7dcfff">C · R · Make</text>
+
+        <!-- Single-line description -->
+        <text class="mono" x="16" y="104" font-size="9.7" fill="#565f89">High-speed server log parser with R statistical summaries.</text>
       </g>
-
-      <!-- Category badge & index -->
-      <rect x="16" y="15" width="132.0" height="20" rx="4" fill="#7dcfff" fill-opacity="0.13" stroke="#7dcfff" stroke-opacity="0.45" stroke-width="0.8" />
-      <text class="mono" x="25" y="28.5" font-size="9.5" font-weight="600" fill="#7dcfff">Systems &amp; Stats CLI</text>
-      <text class="mono" x="374" y="28.5" text-anchor="end" font-size="10" fill="#565f89">03</text>
-
-      <!-- Project title -->
-      <text class="mono" x="16" y="59" font-size="15.5" font-weight="700" fill="#c0caf5">LogPulse</text>
-
-      <!-- Tech stack -->
-      <text class="mono" x="16" y="81" font-size="10.8" fill="#7dcfff">C · R · Make</text>
-
-      <!-- Single-line description -->
-      <text class="mono" x="16" y="104" font-size="9.7" fill="#565f89">High-speed server log parser with R statistical summaries.</text>
     </g>
 
     <g transform="translate(428, 216)">
-      <clipPath id="card-clip-3">
-        <rect x="0" y="0" width="390" height="124" rx="8" />
-      </clipPath>
+      <g class="fade-up" style="animation-delay: 0.46s;">
+        <clipPath id="card-clip-3">
+          <rect x="0" y="0" width="390" height="124" rx="8" />
+        </clipPath>
 
-      <!-- Card surface -->
-      <rect x="0" y="0" width="390" height="124" rx="8" fill="#24283b" stroke="#414868" stroke-width="1" />
+        <!-- Card surface -->
+        <rect x="0" y="0" width="390" height="124" rx="8" fill="#24283b" stroke="#414868" stroke-width="1" />
 
-      <!-- Animated top & left accent bars -->
-      <g clip-path="url(#card-clip-3)">
-        <rect class="card-accent" x="0" y="0" width="390" height="2.2" fill="#9ece6a" style="animation-delay: 2.85s;" />
-        <rect class="card-accent" x="0" y="0" width="3" height="124" fill="#9ece6a" style="animation-delay: 2.85s;" />
+        <!-- Animated top & left accent bars -->
+        <g clip-path="url(#card-clip-3)">
+          <rect class="card-accent" x="0" y="0" width="390" height="2.2" fill="#9ece6a" style="animation-delay: 2.85s;" />
+          <rect class="card-accent" x="0" y="0" width="3" height="124" fill="#9ece6a" style="animation-delay: 2.85s;" />
+        </g>
+
+        <!-- Category badge & index -->
+        <rect x="16" y="15" width="132.0" height="20" rx="4" fill="#9ece6a" fill-opacity="0.13" stroke="#9ece6a" stroke-opacity="0.45" stroke-width="0.8" />
+        <text class="mono" x="25" y="28.5" font-size="9.5" font-weight="600" fill="#9ece6a">Relational Database</text>
+        <text class="mono" x="374" y="28.5" text-anchor="end" font-size="10" fill="#565f89">04</text>
+
+        <!-- Project title -->
+        <text class="mono" x="16" y="59" font-size="15.5" font-weight="700" fill="#c0caf5">Celestial Bodies Database</text>
+
+        <!-- Tech stack -->
+        <text class="mono" x="16" y="81" font-size="10.8" fill="#7dcfff">PostgreSQL · SQL</text>
+
+        <!-- Single-line description -->
+        <text class="mono" x="16" y="104" font-size="9.7" fill="#565f89">Normalized astronomical relational schema and query suite.</text>
       </g>
-
-      <!-- Category badge & index -->
-      <rect x="16" y="15" width="132.0" height="20" rx="4" fill="#9ece6a" fill-opacity="0.13" stroke="#9ece6a" stroke-opacity="0.45" stroke-width="0.8" />
-      <text class="mono" x="25" y="28.5" font-size="9.5" font-weight="600" fill="#9ece6a">Relational Database</text>
-      <text class="mono" x="374" y="28.5" text-anchor="end" font-size="10" fill="#565f89">04</text>
-
-      <!-- Project title -->
-      <text class="mono" x="16" y="59" font-size="15.5" font-weight="700" fill="#c0caf5">Celestial Bodies Database</text>
-
-      <!-- Tech stack -->
-      <text class="mono" x="16" y="81" font-size="10.8" fill="#7dcfff">PostgreSQL · SQL</text>
-
-      <!-- Single-line description -->
-      <text class="mono" x="16" y="104" font-size="9.7" fill="#565f89">Normalized astronomical relational schema and query suite.</text>
     </g>
   </g>
 

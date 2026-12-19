@@ -7,9 +7,22 @@
       .mono {
         font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       }
+      @keyframes fadeUp {
+        0% {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
       @keyframes accentGlow {
-        0%, 100% { opacity: 0.45; }
+        0%, 100% { opacity: 0.55; }
         50% { opacity: 1; }
+      }
+      .fade-up {
+        animation: fadeUp 0.65s ease-out both;
       }
       .card-accent {
         animation: accentGlow 4.4s ease-in-out infinite;
@@ -30,10 +43,12 @@
     <text class="mono" x="420" y="21" text-anchor="middle" font-size="11.2" fill="{{ palette.fg_muted }}">{{ prompt }}: ~/projects</text>
 
     <!-- Command prompt header -->
-    <text class="mono" x="22" y="60" font-size="12.2">
-      <tspan fill="{{ palette.green }}">{{ prompt }}</tspan><tspan fill="{{ palette.fg_muted }}">:</tspan><tspan fill="{{ palette.blue }}">~/projects</tspan><tspan fill="{{ palette.purple }}">$ </tspan><tspan fill="{{ palette.fg }}">ls -la --featured</tspan>
-    </text>
-    <text class="mono" x="818" y="60" text-anchor="end" font-size="10.5" fill="{{ palette.fg_muted }}">total {{ projects | length }}</text>
+    <g class="fade-up" style="animation-delay: 0.05s;">
+      <text class="mono" x="22" y="60" font-size="12.2">
+        <tspan fill="{{ palette.green }}">{{ prompt }}</tspan><tspan fill="{{ palette.fg_muted }}">:</tspan><tspan fill="{{ palette.blue }}">~/projects</tspan><tspan fill="{{ palette.purple }}">$ </tspan><tspan fill="{{ palette.fg }}">ls -la --featured</tspan>
+      </text>
+      <text class="mono" x="818" y="60" text-anchor="end" font-size="10.5" fill="{{ palette.fg_muted }}">total {{ projects | length }}</text>
+    </g>
 
     <!-- 2x2 featured projects grid -->
     {% set accents = [palette.blue, palette.purple, palette.cyan, palette.green] %}
@@ -51,35 +66,38 @@
       {% set y = start_y + row * (card_h + gap_y) %}
       {% set accent = accents[loop.index0 % accents | length] %}
       {% set delay = '%.2f' | format(loop.index0 * 0.95) %}
+      {% set enter_delay = '%.2f' | format(0.10 + loop.index0 * 0.12) %}
       {% set badge_w = (project.category | length) * 6.0 + 18 %}
 
     <g transform="translate({{ x }}, {{ y }})">
-      <clipPath id="card-clip-{{ loop.index0 }}">
-        <rect x="0" y="0" width="{{ card_w }}" height="{{ card_h }}" rx="8" />
-      </clipPath>
+      <g class="fade-up" style="animation-delay: {{ enter_delay }}s;">
+        <clipPath id="card-clip-{{ loop.index0 }}">
+          <rect x="0" y="0" width="{{ card_w }}" height="{{ card_h }}" rx="8" />
+        </clipPath>
 
-      <!-- Card surface -->
-      <rect x="0" y="0" width="{{ card_w }}" height="{{ card_h }}" rx="8" fill="{{ palette.bg_panel }}" stroke="{{ palette.border }}" stroke-width="1" />
+        <!-- Card surface -->
+        <rect x="0" y="0" width="{{ card_w }}" height="{{ card_h }}" rx="8" fill="{{ palette.bg_panel }}" stroke="{{ palette.border }}" stroke-width="1" />
 
-      <!-- Animated top & left accent bars -->
-      <g clip-path="url(#card-clip-{{ loop.index0 }})">
-        <rect class="card-accent" x="0" y="0" width="{{ card_w }}" height="2.2" fill="{{ accent }}" style="animation-delay: {{ delay }}s;" />
-        <rect class="card-accent" x="0" y="0" width="3" height="{{ card_h }}" fill="{{ accent }}" style="animation-delay: {{ delay }}s;" />
+        <!-- Animated top & left accent bars -->
+        <g clip-path="url(#card-clip-{{ loop.index0 }})">
+          <rect class="card-accent" x="0" y="0" width="{{ card_w }}" height="2.2" fill="{{ accent }}" style="animation-delay: {{ delay }}s;" />
+          <rect class="card-accent" x="0" y="0" width="3" height="{{ card_h }}" fill="{{ accent }}" style="animation-delay: {{ delay }}s;" />
+        </g>
+
+        <!-- Category badge & index -->
+        <rect x="16" y="15" width="{{ '%.1f' | format(badge_w) }}" height="20" rx="4" fill="{{ accent }}" fill-opacity="0.13" stroke="{{ accent }}" stroke-opacity="0.45" stroke-width="0.8" />
+        <text class="mono" x="25" y="28.5" font-size="9.5" font-weight="600" fill="{{ accent }}">{{ project.category }}</text>
+        <text class="mono" x="{{ card_w - 16 }}" y="28.5" text-anchor="end" font-size="10" fill="{{ palette.fg_muted }}">0{{ loop.index }}</text>
+
+        <!-- Project title -->
+        <text class="mono" x="16" y="59" font-size="15.5" font-weight="700" fill="{{ palette.fg }}">{{ project.name }}</text>
+
+        <!-- Tech stack -->
+        <text class="mono" x="16" y="81" font-size="10.8" fill="{{ palette.cyan }}">{{ project.stack }}</text>
+
+        <!-- Single-line description -->
+        <text class="mono" x="16" y="104" font-size="9.7" fill="{{ palette.fg_muted }}">{{ project.description }}</text>
       </g>
-
-      <!-- Category badge & index -->
-      <rect x="16" y="15" width="{{ '%.1f' | format(badge_w) }}" height="20" rx="4" fill="{{ accent }}" fill-opacity="0.13" stroke="{{ accent }}" stroke-opacity="0.45" stroke-width="0.8" />
-      <text class="mono" x="25" y="28.5" font-size="9.5" font-weight="600" fill="{{ accent }}">{{ project.category }}</text>
-      <text class="mono" x="{{ card_w - 16 }}" y="28.5" text-anchor="end" font-size="10" fill="{{ palette.fg_muted }}">0{{ loop.index }}</text>
-
-      <!-- Project title -->
-      <text class="mono" x="16" y="59" font-size="15.5" font-weight="700" fill="{{ palette.fg }}">{{ project.name }}</text>
-
-      <!-- Tech stack -->
-      <text class="mono" x="16" y="81" font-size="10.8" fill="{{ palette.cyan }}">{{ project.stack }}</text>
-
-      <!-- Single-line description -->
-      <text class="mono" x="16" y="104" font-size="9.7" fill="{{ palette.fg_muted }}">{{ project.description }}</text>
     </g>
     {% endfor %}
   </g>

@@ -30,21 +30,30 @@
       .mono {
         font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       }
+      @keyframes fadeUp {
+        0% {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
       @keyframes blink {
         0%, 49% { opacity: 1; }
         50%, 100% { opacity: 0; }
       }
-      @keyframes wavePulse {
-        0%, 100% { opacity: 0.38; }
-        50% { opacity: 1; }
-      }
-      @keyframes nodePulse {
-        0%, 100% { opacity: 0.25; }
-        50% { opacity: 0.95; }
-      }
-      @keyframes statusPulse {
+      @keyframes breathe {
         0%, 100% { opacity: 0.55; }
         50% { opacity: 1; }
+      }
+      @keyframes wavePulse {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
+      }
+      .fade-up {
+        animation: fadeUp 0.7s ease-out both;
       }
       .cursor {
         animation: blink 1.1s step-end infinite;
@@ -64,10 +73,10 @@
         animation: wavePulse 6.4s ease-in-out infinite;
       }
       .wave-node {
-        animation: nodePulse 3.8s ease-in-out infinite;
+        animation: breathe 3.6s ease-in-out infinite;
       }
       .status-dot {
-        animation: statusPulse 2.8s ease-in-out infinite;
+        animation: breathe 2.8s ease-in-out infinite;
       }
     </style>
   </defs>
@@ -82,7 +91,7 @@
     <ellipse cx="676.0" cy="118.0" rx="145" ry="68" fill="url(#wave-halo)" />
 
     <!-- Python-computed 3D isometric wireframe wave -->
-    <g aria-hidden="true">
+    <g class="fade-up" style="animation-delay: 0.28s;" aria-hidden="true">
       <path class="wave-v" d="M651.1,72.9 L638.6,73.9 L626.1,76.3 L613.6,81.7 L601.2,89.7 L588.7,97.5 L576.2,102.7 L563.8,104.6 L551.3,105.1 L538.8,106.7" stroke-width="0.75" stroke-opacity="0.248" style="animation-delay: 0.00s;" />
       <path class="wave-v" d="M663.5,68.8 L651.1,70.8 L638.6,78.4 L626.1,90.8 L613.6,103.7 L601.2,111.9 L588.7,112.8 L576.2,108.6 L563.8,104.6 L551.3,104.9" stroke-width="0.77" stroke-opacity="0.287" style="animation-delay: 0.45s;" />
       <path class="wave-v" d="M676.0,67.0 L663.5,71.0 L651.1,83.0 L638.6,99.9 L626.1,114.9 L613.6,121.6 L601.2,118.9 L588.7,111.2 L576.2,105.4 L563.8,105.9" stroke-width="0.79" stroke-opacity="0.326" style="animation-delay: 0.90s;" />
@@ -134,26 +143,33 @@
     <text class="mono" x="420" y="22" text-anchor="middle" font-size="11.5" fill="#565f89">joekioko@ubuntu: ~/profile</text>
 
     <!-- Left column identity -->
-    <text class="mono" x="28" y="68" font-size="12.5">
-      <tspan fill="#9ece6a">joekioko@ubuntu</tspan><tspan fill="#565f89">:</tspan><tspan fill="#7aa2f7">~</tspan><tspan fill="#bb9af7">$ </tspan><tspan fill="#c0caf5">whoami</tspan>
-    </text>
+    <g class="fade-up" style="animation-delay: 0.08s;">
+      <text class="mono" x="28" y="68" font-size="12.5">
+        <tspan fill="#9ece6a">joekioko@ubuntu</tspan><tspan fill="#565f89">:</tspan><tspan fill="#7aa2f7">~</tspan><tspan fill="#bb9af7">$ </tspan><tspan fill="#c0caf5">whoami</tspan>
+      </text>
+    </g>
 
-    <text class="mono" x="28" y="106" font-size="28" font-weight="700" fill="#c0caf5" letter-spacing="-0.4">Joseph Kioko<tspan class="cursor" fill="#7dcfff" font-size="24" dx="4">▋</tspan></text>
+    <g class="fade-up" style="animation-delay: 0.16s;">
+      <text class="mono" x="28" y="106" font-size="28" font-weight="700" fill="#c0caf5" letter-spacing="-0.4">Joseph Kioko<tspan class="cursor" fill="#7dcfff" font-size="24" dx="4">▋</tspan></text>
+      <text class="mono" x="28" y="128" font-size="12.5">
+        <tspan fill="#565f89">@</tspan><tspan fill="#7dcfff">joekioko-ml</tspan>
+      </text>
+    </g>
 
-    <text class="mono" x="28" y="128" font-size="12.5">
-      <tspan fill="#565f89">@</tspan><tspan fill="#7dcfff">joekioko-ml</tspan>
-    </text>
-
-    <text class="mono" x="28" y="156" font-size="11.5" fill="#c0caf5">Data Science @ Open University of Kenya</text>
-    <text class="mono" x="28" y="175" font-size="11.5" fill="#565f89">IMLC 2026 Ambassador • Systems &amp; Full-Stack</text>
+    <g class="fade-up" style="animation-delay: 0.24s;">
+      <text class="mono" x="28" y="156" font-size="11.5" fill="#c0caf5">Data Science @ Open University of Kenya</text>
+      <text class="mono" x="28" y="175" font-size="11.5" fill="#565f89">IMLC 2026 Ambassador • Systems &amp; Full-Stack</text>
+    </g>
 
     <!-- Bottom metadata bar -->
     <line x1="0" y1="198" x2="840" y2="198" stroke="#414868" stroke-width="1" stroke-opacity="0.7" />
     <rect x="0" y="198.5" width="840" height="41.5" fill="#24283b" fill-opacity="0.45" />
-    <text class="mono" x="28" y="223" font-size="10.8" fill="#565f89">
-<tspan fill="#7aa2f7">Location:</tspan><tspan fill="#c0caf5"> Nairobi, Kenya</tspan><tspan fill="#414868">  |  </tspan><tspan fill="#bb9af7">OS:</tspan><tspan fill="#c0caf5"> Ubuntu Linux</tspan><tspan fill="#414868">  |  </tspan><tspan fill="#7dcfff">Focus:</tspan><tspan fill="#c0caf5"> C · R · Python · Next.js · Quantum ML</tspan>    </text>
-    <circle class="status-dot" cx="765" cy="219" r="3" fill="#9ece6a" />
-    <text class="mono" x="774" y="223" font-size="10" fill="#9ece6a">active</text>
+    <g class="fade-up" style="animation-delay: 0.34s;">
+      <text class="mono" x="28" y="223" font-size="10.8" fill="#565f89">
+<tspan fill="#7aa2f7">Location:</tspan><tspan fill="#c0caf5"> Nairobi, Kenya</tspan><tspan fill="#414868">  |  </tspan><tspan fill="#bb9af7">OS:</tspan><tspan fill="#c0caf5"> Ubuntu Linux</tspan><tspan fill="#414868">  |  </tspan><tspan fill="#7dcfff">Focus:</tspan><tspan fill="#c0caf5"> C · R · Python · Next.js · Quantum ML</tspan>      </text>
+      <circle class="status-dot" cx="765" cy="219" r="3" fill="#9ece6a" />
+      <text class="mono" x="774" y="223" font-size="10" fill="#9ece6a">active</text>
+    </g>
   </g>
 
   <!-- Outer border frame -->
