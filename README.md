@@ -103,6 +103,31 @@ I enjoy connecting with other learners and builders, contributing to technical c
 
 ---
 
+### Connect with me
+
+<p align="center">
+  <a href="mailto:officialjoe.k.n@gmail.com">
+    <img src="https://img.shields.io/badge/Email-Contact%20me-7dcfff?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1a1b26" alt="Email Joseph" />
+  </a>
+  <a href="https://www.linkedin.com/in/joseph-nzau-68aa58409/">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-7aa2f7?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=1a1b26" alt="Connect on LinkedIn" />
+  </a>
+  <a href="tel:+254143778075">
+    <img src="https://img.shields.io/badge/Phone-Call%20me-9ece6a?style=for-the-badge&logo=phone&logoColor=white&labelColor=1a1b26" alt="Call Joseph" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Discord-joe__kioko-bb9af7?style=for-the-badge&logo=discord&logoColor=white&labelColor=1a1b26" alt="Discord: joe_kioko" />
+  <img src="https://img.shields.io/badge/Portfolio-Coming%20soon-565f89?style=for-the-badge&logo=githubpages&logoColor=white&labelColor=1a1b26" alt="Portfolio coming soon" />
+</p>
+
+<p align="center">
+  <sub>Open to meaningful conversations, technical collaboration, and opportunities to learn and build.</sub>
+</p>
+
+---
+
 ### GitHub activity
 
 <p align="center">
