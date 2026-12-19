@@ -14,7 +14,7 @@
 
 Welcome to my GitHub profile. I'm building **Data Science, AI/ML, and smart systems**, with a growing focus on **MLOps**—bridging statistical computing, systems programming in C, R & Bash, and full-stack web engineering with Next.js.
 
-*Currently building:* **LogPulse** (C + R) · *Exploring:* **Quantum ML (Qiskit)** · *Leading:* **IMLC Kenya**
+*Currently building:* **Mystery** · *Exploring:* **Everything** · *Leading:* **IMLC Kenya**
 
 ---
 
