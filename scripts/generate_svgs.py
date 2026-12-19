@@ -17,41 +17,38 @@ TEMPLATES_DIR = ROOT_DIR / "templates"
 ASSETS_DIR = ROOT_DIR / "assets"
 
 TEMPLATES: tuple[tuple[str, str], ...] = (
-    ("hero.svg.j2", "hero.svg"),
+    ("header.svg.j2", "header.svg"),
+    ("wave-footer.svg.j2", "wave-footer.svg"),
 )
 
 
-def _wave_height(nx: float, ny: float, phase: float) -> float:
-    """Compute a smooth dual-harmonic wave height with radial falloff."""
-    radial_dist = math.hypot(nx - 0.5, ny - 0.5)
-    envelope = math.exp(-1.4 * radial_dist * radial_dist)
-    primary = math.sin(nx * math.tau * 1.45 - phase) * math.cos(ny * math.tau * 0.9 + phase * 0.5)
-    secondary = 0.45 * math.sin((nx + ny) * math.tau * 1.15 - phase * 1.0)
-    return (primary + secondary) * envelope
+def _sine_curve_points(
+    x_start: float,
+    x_end: float,
+    steps: int,
+    baseline_y: float,
+    amplitude: float,
+    wavelength: float,
+    phase_rad: float,
+    harmonic_amp: float = 0.0,
+    harmonic_mult: float = 2.0,
+    harmonic_phase: float = 0.0,
+) -> list[tuple[float, float]]:
+    """Sample a smooth sine wave (with optional second harmonic) across [x_start, x_end]."""
+    points: list[tuple[float, float]] = []
+    span = x_end - x_start
+    for i in range(steps + 1):
+        x = x_start + (span * i / steps)
+        theta = (math.tau * x / wavelength) + phase_rad
+        y = baseline_y + amplitude * math.sin(theta)
+        if harmonic_amp:
+            y += harmonic_amp * math.sin(theta * harmonic_mult + harmonic_phase)
+        points.append((round(x, 1), round(y, 1)))
+    return points
 
 
-def _project_isometric(
-    x: float,
-    y: float,
-    z: float,
-    origin_x: float,
-    origin_y: float,
-    scale_x: float,
-    scale_y: float,
-    scale_z: float,
-    cos_a: float,
-    sin_a: float,
-) -> tuple[float, float]:
-    """Project 3D surface coordinates into 2D isometric screen space."""
-    iso_x = (x - y) * cos_a
-    iso_y = (x + y) * sin_a
-    screen_x = origin_x + iso_x * scale_x
-    screen_y = origin_y + iso_y * scale_y - z * scale_z
-    return (round(screen_x, 1), round(screen_y, 1))
-
-
-def _points_to_path(points: list[tuple[float, float]]) -> str:
-    """Convert an ordered sequence of (x, y) coordinates into an SVG path string."""
+def _points_to_line_path(points: list[tuple[float, float]]) -> str:
+    """Convert ordered (x, y) coordinates into an open SVG line path."""
     if not points:
         return ""
     head = f"M{points[0][0]:.1f},{points[0][1]:.1f}"
@@ -59,112 +56,121 @@ def _points_to_path(points: list[tuple[float, float]]) -> str:
     return f"{head} {tail}" if tail else head
 
 
-def build_isometric_wave(
-    cols: int = 13,
-    rows: int = 9,
-    origin_x: float = 682.0,
-    origin_y: float = 95.0,
-    scale_x: float = 14.5,
-    scale_y: float = 8.4,
-    scale_z: float = 16.0,
-    iso_angle_deg: float = 30.0,
-    phase_steps: int = 4,
-    phase_offset: float = 0.0,
-) -> dict[str, Any]:
-    """Generate parametric 3D isometric wireframe wave geometry for hero.svg.j2."""
-    angle = math.radians(iso_angle_deg)
-    cos_a = math.cos(angle)
-    sin_a = math.sin(angle)
+def _points_to_area_path(points: list[tuple[float, float]], bottom_y: float) -> str:
+    """Convert ordered (x, y) coordinates into a closed SVG area path down to bottom_y."""
+    if not points:
+        return ""
+    line = _points_to_line_path(points)
+    return f"{line} L{points[-1][0]:.1f},{bottom_y:.1f} L{points[0][0]:.1f},{bottom_y:.1f} Z"
 
-    phases = [phase_offset + (math.tau * step / phase_steps) for step in range(phase_steps)]
-    half_cols = (cols - 1) / 2.0
-    half_rows = (rows - 1) / 2.0
 
-    def sample_grid(phase: float) -> list[list[tuple[float, float, float]]]:
-        grid: list[list[tuple[float, float, float]]] = []
-        for r in range(rows):
-            ny = r / max(rows - 1, 1)
-            row_pts: list[tuple[float, float, float]] = []
-            for c in range(cols):
-                nx = c / max(cols - 1, 1)
-                x = c - half_cols
-                y = r - half_rows
-                z = _wave_height(nx, ny, phase)
-                sx, sy = _project_isometric(
-                    x, y, z, origin_x, origin_y, scale_x, scale_y, scale_z, cos_a, sin_a
-                )
-                row_pts.append((sx, sy, z))
-            grid.append(row_pts)
-        return grid
-
-    grids = [sample_grid(p) for p in phases]
-
-    # Longitudinal wireframe lines (varying column across each row)
-    u_lines: list[dict[str, Any]] = []
-    for r in range(rows):
-        paths = [_points_to_path([(p[0], p[1]) for p in g[r]]) for g in grids]
-        closed_loop = paths + [paths[0]]
-        depth = r / max(rows - 1, 1)
-        u_lines.append(
+def build_header_waves() -> list[dict[str, Any]]:
+    """Build subtle accent sine lines for the bottom of assets/header.svg (840x165)."""
+    configs = [
+        {"baseline_y": 144.0, "amp": 5.5, "wavelength": 420.0, "phase": 0.0, "opacity": 0.55, "width": 1.4, "delay": 0.0},
+        {"baseline_y": 147.0, "amp": 4.2, "wavelength": 280.0, "phase": 1.4, "opacity": 0.40, "width": 1.1, "delay": 1.1},
+        {"baseline_y": 150.0, "amp": 3.0, "wavelength": 420.0, "phase": 2.8, "opacity": 0.30, "width": 0.9, "delay": 2.2},
+    ]
+    lines: list[dict[str, Any]] = []
+    for idx, cfg in enumerate(configs):
+        pts = _sine_curve_points(
+            x_start=0.0,
+            x_end=840.0,
+            steps=96,
+            baseline_y=cfg["baseline_y"],
+            amplitude=cfg["amp"],
+            wavelength=cfg["wavelength"],
+            phase_rad=cfg["phase"],
+        )
+        lines.append(
             {
-                "index": r,
-                "d": paths[0],
-                "d_values": ";".join(closed_loop),
-                "depth": round(depth, 3),
-                "opacity": round(0.18 + 0.52 * depth, 3),
-                "stroke_width": round(0.8 + 0.45 * depth, 2),
+                "index": idx,
+                "d": _points_to_line_path(pts),
+                "opacity": cfg["opacity"],
+                "stroke_width": cfg["width"],
+                "delay": cfg["delay"],
             }
         )
+    return lines
 
-    # Transverse wireframe lines (varying row along each column)
-    v_lines: list[dict[str, Any]] = []
-    for c in range(cols):
-        paths = [_points_to_path([(g[r][c][0], g[r][c][1]) for r in range(rows)]) for g in grids]
-        closed_loop = paths + [paths[0]]
-        depth = c / max(cols - 1, 1)
-        v_lines.append(
-            {
-                "index": c,
-                "d": paths[0],
-                "d_values": ";".join(closed_loop),
-                "depth": round(depth, 3),
-                "opacity": round(0.14 + 0.36 * (1.0 - abs(depth - 0.5) * 1.4), 3),
-                "stroke_width": round(0.75 + 0.25 * depth, 2),
-            }
-        )
 
-    # Highlighted intersection nodes on a clean sub-lattice for subtle motion
-    nodes: list[dict[str, Any]] = []
-    for r in range(1, rows - 1, 2):
-        for c in range(1, cols - 1, 3):
-            sx0, sy0, z0 = grids[0][r][c]
-            cx_frames = [g[r][c][0] for g in grids] + [sx0]
-            cy_frames = [g[r][c][1] for g in grids] + [sy0]
-            z_norm = max(0.0, min(1.0, (z0 + 1.45) / 2.9))
-            nodes.append(
-                {
-                    "cx": sx0,
-                    "cy": sy0,
-                    "cx_values": ";".join(f"{val:.1f}" for val in cx_frames),
-                    "cy_values": ";".join(f"{val:.1f}" for val in cy_frames),
-                    "r": round(1.5 + 1.1 * z_norm, 2),
-                    "opacity": round(0.35 + 0.55 * z_norm, 3),
-                    "z_norm": round(z_norm, 3),
-                }
-            )
+def build_footer_waves() -> list[dict[str, Any]]:
+    """Build seamless multi-layer filled sine waves for assets/wave-footer.svg (840x110).
 
-    return {
-        "u_lines": u_lines,
-        "v_lines": v_lines,
-        "nodes": nodes,
-        "meta": {
-            "cols": cols,
-            "rows": rows,
-            "origin_x": origin_x,
-            "origin_y": origin_y,
-            "phase_steps": phase_steps,
+    Each wave spans [-840, 1680] with exact period divisors of 840 so CSS translateX
+    drifting loops seamlessly with zero edge gaps.
+    """
+    configs = [
+        {
+            "id": "wave-layer-back",
+            "baseline_y": 46.0,
+            "amp": 16.0,
+            "wavelength": 840.0,
+            "phase": 0.4,
+            "harmonic_amp": 5.0,
+            "harmonic_mult": 2.0,
+            "harmonic_phase": 1.1,
+            "opacity": 0.34,
+            "duration": 18.0,
+            "grad_id": "wave-grad-1",
+            "direction": "drift-left",
         },
-    }
+        {
+            "id": "wave-layer-mid",
+            "baseline_y": 58.0,
+            "amp": 14.0,
+            "wavelength": 420.0,
+            "phase": 1.8,
+            "harmonic_amp": 4.0,
+            "harmonic_mult": 2.0,
+            "harmonic_phase": 0.3,
+            "opacity": 0.52,
+            "duration": 13.0,
+            "grad_id": "wave-grad-2",
+            "direction": "drift-right",
+        },
+        {
+            "id": "wave-layer-front",
+            "baseline_y": 72.0,
+            "amp": 11.0,
+            "wavelength": 420.0,
+            "phase": 3.4,
+            "harmonic_amp": 3.2,
+            "harmonic_mult": 3.0,
+            "harmonic_phase": 2.2,
+            "opacity": 0.78,
+            "duration": 10.5,
+            "grad_id": "wave-grad-3",
+            "direction": "drift-left",
+        },
+    ]
+    layers: list[dict[str, Any]] = []
+    for cfg in configs:
+        pts = _sine_curve_points(
+            x_start=-840.0,
+            x_end=1680.0,
+            steps=240,
+            baseline_y=cfg["baseline_y"],
+            amplitude=cfg["amp"],
+            wavelength=cfg["wavelength"],
+            phase_rad=cfg["phase"],
+            harmonic_amp=cfg["harmonic_amp"],
+            harmonic_mult=cfg["harmonic_mult"],
+            harmonic_phase=cfg["harmonic_phase"],
+        )
+        layers.append(
+            {
+                "id": cfg["id"],
+                "area_d": _points_to_area_path(pts, bottom_y=112.0),
+                "line_d": _points_to_line_path(pts),
+                "opacity": cfg["opacity"],
+                "duration": cfg["duration"],
+                "grad_id": cfg["grad_id"],
+                "direction": cfg["direction"],
+                "shift_px": int(cfg["wavelength"]),
+            }
+        )
+    return layers
 
 
 def load_profile(data_path: Path = DATA_FILE) -> dict[str, Any]:
@@ -184,19 +190,19 @@ def create_jinja_env(templates_dir: Path = TEMPLATES_DIR) -> Environment:
 
 
 def generate_all() -> list[Path]:
-    """Render all configured SVG templates into profile-readme/assets/."""
+    """Render all configured SVG templates into assets/."""
     profile = load_profile()
     env = create_jinja_env()
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
     last_build = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
-    wave = build_isometric_wave()
 
     context: dict[str, Any] = {
         **profile,
         "profile": profile,
         "last_build": last_build,
-        "wave": wave,
+        "header_waves": build_header_waves(),
+        "footer_waves": build_footer_waves(),
     }
 
     written: list[Path] = []

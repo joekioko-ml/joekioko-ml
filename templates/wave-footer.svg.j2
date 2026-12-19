@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="110" viewBox="0 0 840 110" role="img" aria-label="Animated Tokyo Night wave footer">
+  <defs>
+    <clipPath id="footer-wave-clip">
+      <rect x="0" y="0" width="840" height="110" rx="8" />
+    </clipPath>
+    <linearGradient id="wave-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{{ palette.purple }}" stop-opacity="0.75" />
+      <stop offset="50%" stop-color="{{ palette.blue }}" stop-opacity="0.70" />
+      <stop offset="100%" stop-color="{{ palette.cyan }}" stop-opacity="0.75" />
+    </linearGradient>
+    <linearGradient id="wave-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{{ palette.cyan }}" stop-opacity="0.80" />
+      <stop offset="50%" stop-color="{{ palette.purple }}" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="{{ palette.blue }}" stop-opacity="0.82" />
+    </linearGradient>
+    <linearGradient id="wave-grad-3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{{ palette.cyan }}" stop-opacity="0.90" />
+      <stop offset="48%" stop-color="{{ palette.blue }}" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="{{ palette.purple }}" stop-opacity="0.90" />
+    </linearGradient>
+    <style>
+      @keyframes driftLeft840 {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-840px); }
+      }
+      @keyframes driftLeft420 {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-420px); }
+      }
+      @keyframes driftRight420 {
+        0% { transform: translateX(-420px); }
+        100% { transform: translateX(0px); }
+      }
+      @keyframes waveGlow {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
+      }
+      .wave-drift-back {
+        animation: driftLeft840 18s linear infinite;
+      }
+      .wave-drift-mid {
+        animation: driftRight420 13s linear infinite;
+      }
+      .wave-drift-front {
+        animation: driftLeft420 10.5s linear infinite;
+      }
+      .wave-crest {
+        fill: none;
+        stroke-width: 1.2;
+        animation: waveGlow 6s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#footer-wave-clip)">
+    {% set drift_classes = {'wave-layer-back': 'wave-drift-back', 'wave-layer-mid': 'wave-drift-mid', 'wave-layer-front': 'wave-drift-front'} %}
+    {% set crest_colors = {'wave-layer-back': palette.purple, 'wave-layer-mid': palette.blue, 'wave-layer-front': palette.cyan} %}
+    {% for layer in footer_waves %}
+    <g class="{{ drift_classes[layer.id] }}">
+      <path d="{{ layer.area_d }}" fill="url(#{{ layer.grad_id }})" fill-opacity="{{ layer.opacity }}" />
+      <path class="wave-crest" d="{{ layer.line_d }}" stroke="{{ crest_colors[layer.id] }}" stroke-opacity="0.55" style="animation-delay: {{ '%.2f' | format(loop.index0 * 1.1) }}s;" />
+    </g>
+    {% endfor %}
+  </g>
+</svg>

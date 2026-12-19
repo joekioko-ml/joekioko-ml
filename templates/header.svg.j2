@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="165" viewBox="0 0 840 165" role="img" aria-label="Hi, I'm {{ name }} — Data Science · AI/ML · Smart Systems · Aspiring MLOps">
+  <defs>
+    <clipPath id="header-clip">
+      <rect x="0.5" y="0.5" width="839" height="164" rx="10" />
+    </clipPath>
+    <linearGradient id="accent-line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{{ palette.cyan }}" stop-opacity="0" />
+      <stop offset="18%" stop-color="{{ palette.cyan }}" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="{{ palette.blue }}" stop-opacity="1" />
+      <stop offset="82%" stop-color="{{ palette.purple }}" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="{{ palette.purple }}" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="hero-glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="{{ palette.blue }}" stop-opacity="0.10" />
+      <stop offset="55%" stop-color="{{ palette.purple }}" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="{{ palette.bg_dark }}" stop-opacity="0" />
+    </radialGradient>
+    <style>
+      .mono {
+        font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes wavePulse {
+        0%, 100% { opacity: 0.30; }
+        50% { opacity: 0.95; }
+      }
+      .fade-1 { animation: fadeIn 0.8s ease-out both; animation-delay: 0.05s; }
+      .fade-2 { animation: fadeIn 0.9s ease-out both; animation-delay: 0.16s; }
+      .fade-3 { animation: fadeIn 1.0s ease-out both; animation-delay: 0.28s; }
+      .cursor { animation: blink 1.15s step-end infinite; }
+      .wave-accent {
+        fill: none;
+        stroke: url(#accent-line-grad);
+        stroke-linecap: round;
+        animation: wavePulse 5.6s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#header-clip)">
+    <!-- Minimal Tokyo Night backdrop -->
+    <rect x="0" y="0" width="840" height="165" fill="{{ palette.bg_dark }}" />
+    <ellipse cx="420" cy="78" rx="340" ry="70" fill="url(#hero-glow)" />
+
+    <!-- Centered terminal prompt line -->
+    <text class="mono fade-1" x="420" y="46" text-anchor="middle" font-size="12" fill="{{ palette.fg_muted }}">~/{{ handle }} $ whoami</text>
+
+    <!-- Main title with subtle blinking cursor -->
+    <text class="mono fade-2" x="420" y="88" text-anchor="middle" font-size="31" font-weight="700" fill="{{ palette.fg }}" letter-spacing="-0.4">Hi, I'm {{ name }}<tspan class="cursor" fill="{{ palette.cyan }}" font-size="27" dx="5">▋</tspan></text>
+
+    <!-- Subtitle -->
+    <text class="mono fade-3" x="420" y="116" text-anchor="middle" font-size="12.5" fill="{{ palette.blue }}">Data Science · AI/ML · Smart Systems · Aspiring MLOps</text>
+
+    <!-- Animated fading accent sine waves -->
+    <g aria-hidden="true">
+      {% for line in header_waves %}
+      <path class="wave-accent" d="{{ line.d }}" stroke-width="{{ line.stroke_width }}" stroke-opacity="{{ line.opacity }}" style="animation-delay: {{ '%.2f' | format(line.delay) }}s;" />
+      {% endfor %}
+    </g>
+  </g>
+
+  <!-- Subtle hairline border -->
+  <rect x="0.5" y="0.5" width="839" height="164" rx="10" fill="none" stroke="{{ palette.border }}" stroke-width="1" />
+</svg>
