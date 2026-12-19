@@ -8,6 +8,10 @@
   <img src="https://img.shields.io/badge/COMMUNITY-IMLC%20KENYA-7aa2f7?style=for-the-badge&labelColor=1a1b26" alt="IMLC Kenya" />
 </p>
 
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=17&duration=2800&pause=900&color=7DCFFF&center=true&vCenter=true&width=700&lines=Exploring+Data+%26+Intelligent+Systems;Building+with+AI%2FML+%26+MLOps;Turning+ideas+into+useful+software;Learning+in+public+%E2%80%94+one+project+at+a+time" alt="Animated introduction" />
+</p>
+
 ---
 
 ### Welcome
@@ -73,6 +77,21 @@ A selection of projects that reflect the areas I'm interested in exploring and b
 I enjoy connecting with other learners and builders, contributing to technical communities, and creating opportunities for practical, collaborative learning. Through **IMLC Kenya** and student leadership at OUK, I'm interested in helping make technology communities more active, accessible, and hands-on.
 
 ---
+
+### GitHub activity
+
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=joekioko-ml&show_icons=true&hide_border=true&bg_color=1a1b26&title_color=7aa2f7&text_color=c0caf5&icon_color=7dcfff&rank_icon=github" height="165" alt="GitHub profile statistics" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=joekioko-ml&layout=compact&hide_border=true&bg_color=1a1b26&title_color=7aa2f7&text_color=c0caf5" height="165" alt="Most used programming languages" />
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=joekioko-ml&theme=tokyonight&hide_border=true&background=1a1b26&ring=7aa2f7&fire=bb9af7&currStreakLabel=7dcfff" width="72%" alt="GitHub contribution streak" />
+</p>
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=joekioko-ml&bg_color=1a1b26&color=c0caf5&line=7aa2f7&point=7dcfff&area=true&hide_border=true" width="100%" alt="GitHub contribution activity graph" />
+</p>
 
 <p align="center">
   <img src="./assets/wave-footer.svg" width="100%" alt="" />
