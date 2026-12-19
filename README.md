@@ -28,6 +28,10 @@ This GitHub is where I document that journey: building projects, experimenting w
 
 ### About
 
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=gradient&section=header" width="100%" alt="" />
+</p>
+
 - **Currently:** Bachelor of Data Science student at the Open University of Kenya.
 - **Interests:** Data science, machine learning, analytics, quantitative methods, MLOps, and intelligent systems.
 - **Also exploring:** Software engineering, systems programming, and full-stack technologies.
@@ -48,11 +52,24 @@ This GitHub is where I document that journey: building projects, experimenting w
 
 I'm continuously developing these skills; this list reflects technologies I've worked with or am actively learning, not a claim of mastery.
 
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=c,python,r,js,ts,bash,sql,react,nextjs,supabase,postgres,linux,git,vscode&perline=7&theme=dark" alt="Technologies and tools" />
+</p>
+
 ---
 
 ### Selected projects
 
 A selection of projects that reflect the areas I'm interested in exploring and building.
+
+<p align="center">
+  <a href="https://github.com/joekioko-ml/EconCalc"><img src="https://github-readme-stats.vercel.app/api/pin/?username=joekioko-ml&repo=EconCalc&theme=tokyonight&hide_border=true&bg_color=1a1b26" width="49%" alt="EconCalc repository card" /></a>
+  <a href="https://github.com/joekioko-ml/logpulse"><img src="https://github-readme-stats.vercel.app/api/pin/?username=joekioko-ml&repo=logpulse&theme=tokyonight&hide_border=true&bg_color=1a1b26" width="49%" alt="LogPulse repository card" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/joekioko-ml/nexus"><img src="https://github-readme-stats.vercel.app/api/pin/?username=joekioko-ml&repo=nexus&theme=tokyonight&hide_border=true&bg_color=1a1b26" width="49%" alt="Nexus repository card" /></a>
+  <a href="https://github.com/joekioko-ml/QuantumFile-Analytics"><img src="https://github-readme-stats.vercel.app/api/pin/?username=joekioko-ml&repo=QuantumFile-Analytics&theme=tokyonight&hide_border=true&bg_color=1a1b26" width="49%" alt="QuantumFile Analytics repository card" /></a>
+</p>
 
 | Project | What it explores | Status |
 | --- | --- | --- |
@@ -66,6 +83,10 @@ A selection of projects that reflect the areas I'm interested in exploring and b
 
 ### What I'm learning
 
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&duration=2600&pause=800&color=BB9AF7&center=true&vCenter=true&width=680&lines=Mathematics+%26+Statistics;Python+%26+Machine+Learning;MLOps+%26+Reliable+AI+Systems;Quantitative+%26+Systems+Computing;Quantum+Computing+Exploration" alt="Current learning focus" />
+</p>
+
 - Strengthening the mathematics and statistics behind data science.
 - Building practical foundations in Python, data analysis, and machine learning.
 - Understanding how ML systems move from experimentation towards reliable deployment through MLOps.
@@ -73,6 +94,10 @@ A selection of projects that reflect the areas I'm interested in exploring and b
 - Investigating emerging ideas in quantum computing and Quantum Machine Learning.
 
 ### Beyond code
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=gradient&section=header" width="100%" alt="" />
+</p>
 
 I enjoy connecting with other learners and builders, contributing to technical communities, and creating opportunities for practical, collaborative learning. Through **IMLC Kenya** and student leadership at OUK, I'm interested in helping make technology communities more active, accessible, and hands-on.
 
