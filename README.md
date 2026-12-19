@@ -63,12 +63,11 @@ I'm continuously developing these skills; this list reflects technologies I've w
 A selection of projects that reflect the areas I'm interested in exploring and building.
 
 <p align="center">
-  <a href="https://github.com/joekioko-ml/EconCalc"><img src="https://github-readme-stats.vercel.app/api/pin/?username=joekioko-ml&repo=EconCalc&theme=tokyonight&hide_border=true&bg_color=1a1b26" width="49%" alt="EconCalc repository card" /></a>
-  <a href="https://github.com/joekioko-ml/logpulse"><img src="https://github-readme-stats.vercel.app/api/pin/?username=joekioko-ml&repo=logpulse&theme=tokyonight&hide_border=true&bg_color=1a1b26" width="49%" alt="LogPulse repository card" /></a>
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=16&duration=2400&pause=900&fadeIn=700&fadeOut=500&color=7DCFFF&center=true&vCenter=true&width=700&lines=EconCalc+%E2%80%94+Financial+%26+Economic+Computing;LogPulse+%E2%80%94+C11+Systems+%26+Log+Analysis;Nexus+%E2%80%94+Digital+Community+Support;QuantumFile+Analytics+%E2%80%94+Emerging+Research;Halo+%E2%80%94+Patient+%26+Caregiver+Support" alt="Animated project showcase" />
 </p>
+
 <p align="center">
-  <a href="https://github.com/joekioko-ml/nexus"><img src="https://github-readme-stats.vercel.app/api/pin/?username=joekioko-ml&repo=nexus&theme=tokyonight&hide_border=true&bg_color=1a1b26" width="49%" alt="Nexus repository card" /></a>
-  <a href="https://github.com/joekioko-ml/QuantumFile-Analytics"><img src="https://github-readme-stats.vercel.app/api/pin/?username=joekioko-ml&repo=QuantumFile-Analytics&theme=tokyonight&hide_border=true&bg_color=1a1b26" width="49%" alt="QuantumFile Analytics repository card" /></a>
+  <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=gradient&section=header" width="88%" alt="" />
 </p>
 
 | Project | What it explores | Status |
