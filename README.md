@@ -16,7 +16,7 @@
 
 ### Welcome
 
-I'm an aspiring **Data Scientist** interested in how data, computation, and intelligent systems can solve practical problems. I'm exploring **AI/ML, MLOps, big data, quantitative analytics, quantum and machine learning**, while also learning across software engineering, systems programming, and modern web technologies.
+I'm an aspiring **Data Scientist** interested in how data, computation, and intelligent systems can solve practical problems. I'm exploring **AI/ML, MLOps, big data, quantitative analytics, quantum machine learning**, while also learning across software engineering, systems programming, and modern web technologies.
 
 This GitHub is where I document that journey: building projects, experimenting with ideas, strengthening technical foundations, and learning in public. I'm particularly curious about emerging areas such as **Quantum Machine Learning**.
 
